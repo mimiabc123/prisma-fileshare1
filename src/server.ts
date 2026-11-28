@@ -13,7 +13,7 @@ const s3 = new Bun.S3Client({
   secretAccessKey: store.secretAccessKey,
 });
 
-const MAX_FILE_SIZE = 1024 * 1024 * 1024; // 单个文件上限 1GB（流式传输，不占内存）
+const MAX_FILE_SIZE = 5 * 1024 * 1024 * 1024; // 单个文件上限 1GB（流式传输，不占内存）
 
 await sql`
   CREATE TABLE IF NOT EXISTS file_meta (
